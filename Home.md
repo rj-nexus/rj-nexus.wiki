@@ -2,7 +2,7 @@
 <body>
 <!--StartFragment--><html><head></head><body><h1>RJ Nexus Wiki</h1>
 <p>RJ Nexus (formerly RJ CMS) is a free, open-source, self-hosted CMS built on Laravel. You download it, install it on your own hosting, and manage everything from the admin panel.</p>
-<p><strong>Current version:</strong> v1.9.6 (RJ CORE 1, Altair series)</p>
+<p><strong>Current version:</strong> v1.12.0 (RJ CORE 1, Altair series)</p>
 <ul>
 <li>Website: <a href="https://rjnexus.org/">rjnexus.org</a></li>
 <li>Source: <a href="https://github.com/rj-nexus/rj-nexus">github.com/rj-nexus/rj-nexus</a></li>
