@@ -7,6 +7,7 @@ RJ Nexus (formerly RJ CMS) is a free, open-source, self-hosted CMS built on Lara
 - RJBuilder changelog: [CHANGELOG.md](https://github.com/rj-nexus/rj-nexus/blob/main/resources/views/rjbuilder/CHANGELOG.md)
 - Discussions: [github.com/orgs/rj-nexus/discussions](https://github.com/orgs/rj-nexus/discussions)
 - Installation video: [YouTube](https://www.youtube.com/watch?v=BU4UXY2D3FU)
+- Documentation: [https://rj-nexus.github.io/documents](https://rj-nexus.github.io/documents)
 
 The latest version and the full list of changes are always in the Changelog and on the GitHub Releases page.
 
