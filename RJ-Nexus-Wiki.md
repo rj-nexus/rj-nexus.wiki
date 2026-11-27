@@ -1,96 +1,32 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>RJ Nexus Wiki</h1>
-<p>RJ Nexus (formerly RJ CMS) is a free, open-source, self-hosted CMS built on Laravel. You download it, install it on your own hosting, and manage everything from the admin panel.</p>
-<p><strong>Current version:</strong> v1.12.0 (RJ CORE 1, Altair series)</p>
-<ul>
-<li>Website: <a href="https://rjnexus.org/">rjnexus.org</a></li>
-<li>Source: <a href="https://github.com/rj-nexus/rj-nexus">github.com/rj-nexus/rj-nexus</a></li>
-<li>Registry: <a href="https://github.com/rj-nexus/rj-registration">github.com/rj-nexus/rj-registration</a></li>
-<li>Installation video: <a href="https://www.youtube.com/watch?v=BU4UXY2D3FU">YouTube</a></li>
-</ul>
-<h2>Contents</h2>
-<ol>
-<li><a href="https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#overview">Overview</a></li>
-<li><a href="https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#requirements">Requirements</a></li>
-<li><a href="https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#installation">Installation</a></li>
-<li><a href="https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#updating">Updating</a></li>
-<li><a href="https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#themes">Themes</a></li>
-<li><a href="https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#plugins">Plugins</a></li>
-<li><a href="https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#publishing-to-the-registry">Publishing to the Registry</a></li>
-<li><a href="https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#security">Security</a></li>
-<li><a href="https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#multi-language">Multi-language</a></li>
-<li><a href="https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#ai-features">AI features</a></li>
-<li><a href="https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#troubleshooting">Troubleshooting</a></li>
-<li><a href="https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#contributing-and-releases">Contributing and releases</a></li>
-</ol>
-<hr>
-<h2>Overview</h2>
+RJ Nexus (formerly RJ CMS) is a free, open-source, self-hosted CMS built on Laravel. You download it, install it on your own hosting, and manage everything from the admin panel. You keep full ownership of your data and extend the system through isolated plugins and themes.
 
-Area | Details
--- | --
-Backend | Laravel 12, PHP 8.2+
-Frontend | Blade, Tailwind CSS v3, Alpine.js
-Database | MySQL
-Authentication | Laravel Breeze with 2FA and email verification
-Page builder | RJBuilder, a drag-and-drop builder for headers, footers, pages, popups, and blocks
-AI | Free keyless AI for dashboard and search, plus OpenRouter (your own key) for SEO, code, and translation
-Languages | Multi-language content with per-language slugs and RTL support
-Media | Uploaded JPEG and PNG images are converted to WebP automatically
-Newsletter | Subscription collection and bulk email with queue support
-Updates | One-click automatic updates for core, themes, and plugins with backup and rollback
+- Website: [rjnexus.org](https://rjnexus.org)
+- Source: [github.com/rj-nexus/rj-nexus](https://github.com/rj-nexus/rj-nexus)
+- Registry: [github.com/rj-nexus/rj-registration](https://github.com/rj-nexus/rj-registration)
+- Changelog: [CHANGELOG.md](https://github.com/rj-nexus/rj-nexus/blob/main/CHANGELOG.md)
+- RJBuilder changelog: [CHANGELOG.md](https://github.com/rj-nexus/rj-nexus/blob/main/resources/views/rjbuilder/CHANGELOG.md)
+- Discussions: [github.com/orgs/rj-nexus/discussions](https://github.com/orgs/rj-nexus/discussions)
+- Installation video: [YouTube](https://www.youtube.com/watch?v=BU4UXY2D3FU)
 
-
-<p>Report bugs on <a href="https://github.com/rj-nexus/rj-nexus/issues">GitHub Issues</a>.</p>
-<hr>
-<h2>Contributing and releases</h2>
-<h3>Reporting issues</h3>
-<p>Use <a href="https://github.com/rj-nexus/rj-nexus/issues">GitHub Issues</a>. Include your RJ Nexus version, PHP version, hosting type, and the relevant part of <code>storage/logs/laravel.log</code>.</p>
-<h3>Preparing a release ZIP</h3>
-<p>Before publishing a release:</p>
-<ul>
-<li>Run <code>npm run build</code> so that <code>public/build/manifest.json</code> exists</li>
-<li>Exclude <code>.env</code>, <code>storage/</code>, <code>public/uploads/</code>, <code>rj-content/themes/</code>, and <code>rj-content/plugins/</code></li>
-<li>Exclude <code>bootstrap/cache/*</code> (keep only <code>.gitignore</code>)</li>
-<li>Exclude <code>vendor/</code>, or include it only if the PHP version matches the target</li>
-<li>Keep the <code>installer/</code> folder in the ZIP</li>
-<li>Put the files at the ZIP root, with no wrapper folder</li>
-<li>Use a stable (non-prerelease) GitHub release; the updater skips prereleases</li>
-<li>Write release notes with <code>Added</code>, <code>Changed</code>, <code>Fixed</code>, and <code>Security</code> headings. The admin panel shows them as a clean grouped list</li>
-</ul>
-<h3>Conventions</h3>
-<ul>
-<li>Tables, functions, routes, and constants use the <code>rj_</code> prefix</li>
-<li>All UI text uses <code>__()</code></li>
-<li>No emoji in the interface; icons are SVG</li>
-<li>Commit messages follow <code>feat(...)</code>, <code>fix(...)</code>, <code>perf(...)</code>, <code>docs(...)</code>, <code>chore(...)</code>, <code>refactor(...)</code></li>
-</ul></body></html><!--EndFragment-->
-</body>
-</html># RJ Nexus Wiki
-
-RJ Nexus (formerly RJ CMS) is a free, open-source, self-hosted CMS built on Laravel. You download it, install it on your own hosting, and manage everything from the admin panel.
-
-**Current version:** v1.9.6 (RJ CORE 1, Altair series)
-
-- Website: [[rjnexus.org](https://rjnexus.org/)](https://rjnexus.org)
-- Source: [[github.com/rj-nexus/rj-nexus](https://github.com/rj-nexus/rj-nexus)](https://github.com/rj-nexus/rj-nexus)
-- Registry: [[github.com/rj-nexus/rj-registration](https://github.com/rj-nexus/rj-registration)](https://github.com/rj-nexus/rj-registration)
-- Installation video: [[YouTube](https://www.youtube.com/watch?v=BU4UXY2D3FU)](https://www.youtube.com/watch?v=BU4UXY2D3FU)
+The latest version and the full list of changes are always in the Changelog and on the GitHub Releases page.
 
 ## Contents
 
-1. [[Overview](https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#overview)](#overview)
-2. [[Requirements](https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#requirements)](#requirements)
-3. [[Installation](https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#installation)](#installation)
-4. [[Updating](https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#updating)](#updating)
-5. [[Themes](https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#themes)](#themes)
-6. [[Plugins](https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#plugins)](#plugins)
-7. [[Publishing to the Registry](https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#publishing-to-the-registry)](#publishing-to-the-registry)
-8. [[Security](https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#security)](#security)
-9. [[Multi-language](https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#multi-language)](#multi-language)
-10. [[AI features](https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#ai-features)](#ai-features)
-11. [[Troubleshooting](https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#troubleshooting)](#troubleshooting)
-12. [[Contributing and releases](https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#contributing-and-releases)](#contributing-and-releases)
+1. [Overview](#overview)
+2. [Requirements](#requirements)
+3. [Installation](#installation)
+4. [Updating](#updating)
+5. [Themes](#themes)
+6. [Plugins](#plugins)
+7. [Publishing to the Registry](#publishing-to-the-registry)
+8. [Caching](#caching)
+9. [Security](#security)
+10. [Multi-language](#multi-language)
+11. [AI features](#ai-features)
+12. [Admin tools](#admin-tools)
+13. [Live demo](#live-demo)
+14. [Troubleshooting](#troubleshooting)
+15. [Contributing and releases](#contributing-and-releases)
 
 ---
 
@@ -100,12 +36,15 @@ RJ Nexus (formerly RJ CMS) is a free, open-source, self-hosted CMS built on Lara
 |---|---|
 | Backend | Laravel 12, PHP 8.2+ |
 | Frontend | Blade, Tailwind CSS v3, Alpine.js |
+| Build tool | Vite |
 | Database | MySQL |
 | Authentication | Laravel Breeze with 2FA and email verification |
-| Page builder | RJBuilder, a drag-and-drop builder for headers, footers, pages, popups, and blocks |
+| Page builder | RJBuilder, a drag-and-drop builder with 80+ widgets for headers, footers, pages, popups, and blocks |
 | AI | Free keyless AI for dashboard and search, plus OpenRouter (your own key) for SEO, code, and translation |
-| Languages | Multi-language content with per-language slugs and RTL support |
+| Languages | 55 languages with per-language URLs, per-language slugs, and RTL support |
+| Caching | Two layers: Response Cache and LiteSpeed LSCache |
 | Media | Uploaded JPEG and PNG images are converted to WebP automatically |
+| Roles | Fine-grained role-based access control for every admin section |
 | Newsletter | Subscription collection and bulk email with queue support |
 | Updates | One-click automatic updates for core, themes, and plugins with backup and rollback |
 
@@ -128,12 +67,15 @@ The installer checks every requirement on its own **Requirements** step and show
 
 ## Installation
 
+RJ Nexus installs on any shared hosting or VPS from the browser, without editing code.
+
 ### Fresh install
 
-1. Upload the release ZIP to your hosting and extract it.
+1. Upload the release ZIP to your hosting and extract it (for example into `public_html`).
 2. Make sure the web root points to the `public/` folder. On shared hosting where that is not possible, the included root `.htaccess` protects the application files.
-3. Open `public/install.php` in your browser and follow the wizard.
-4. When the wizard finishes, delete the `installer/` folder. The final page has a button for this.
+3. Open `install.php` in your browser (for example `https://yourdomain.com/install.php`) and follow the wizard.
+4. The installer imports default pages, menus, and builder templates, so the site does not start empty.
+5. When the wizard finishes, delete `install.php` and the `installer/` folder. The final page has a button for this.
 
 ### Installer steps
 
@@ -145,7 +87,7 @@ The installer checks every requirement on its own **Requirements** step and show
 | 4 | Requirements | Checks PHP version, extensions, and folder permissions |
 | 5 | Database | Enter database credentials |
 | 6 | Admin | Create the first administrator |
-| 7 | Install | Writes `.env`, generates the app key, runs migrations, and creates the admin |
+| 7 | Install | Writes `.env`, generates the app key, runs migrations, imports demo data, and creates the admin |
 | 8 | Finish | Links to the admin panel and the site |
 
 ### Importing an existing database
@@ -160,7 +102,7 @@ If you already imported a database yourself (for example through cPanel), choose
 
 ## Updating
 
-### Automatic update (v1.9.6 and later)
+### Automatic update
 
 1. Go to **Admin, Updates**.
 2. Click **Check for Updates**.
@@ -198,9 +140,9 @@ You can also run a check from the command line:
 php artisan rj:check-updates
 ```
 
-### Updating from v1.9.5 or earlier
+### Updating from an older release
 
-Older versions can show "Update prepared. Manual installation required". That message came from a placeholder flow that never performed a real update. Upgrade to v1.9.6 once using the manual method below. From v1.9.6 onward, updates are automatic.
+Older releases can show "Update prepared. Manual installation required". That message came from an early placeholder flow that never performed a real update. If you see it, upgrade once using the manual method below. After that, updates are automatic.
 
 ### Manual update
 
@@ -270,7 +212,7 @@ Only `name` is strictly required. If `slug` is missing, it is generated from the
     "description": "Short description.",
     "license": "MIT",
     "logo": "https://example.com/screenshot.png",
-    "requires": { "rj_cms": ">=1.8.6", "php": ">=8.2" },
+    "requires": { "rj_cms": ">=1.0.0", "php": ">=8.2" },
     "supports": {
         "builder_header": true,
         "builder_footer": true,
@@ -398,7 +340,7 @@ my-plugin/
 {
     "name": "Form Builder",
     "slug": "form-builder",
-    "version": "1.2.1",
+    "version": "1.0.0",
     "author": "Author Name",
     "author_url": "https://github.com/author",
     "plugin_url": "https://github.com/author/rj-plugin-form-builder",
@@ -407,7 +349,7 @@ my-plugin/
     "main": "src/Plugin.php",
     "namespace": "RjPlugins\\FormBuilder",
     "provider": "RjPlugins\\FormBuilder\\FormBuilderServiceProvider",
-    "requires": { "rj_cms": ">=1.5.1", "php": ">=8.2" },
+    "requires": { "rj_cms": ">=1.0.0", "php": ">=8.2" },
     "provides": {
         "admin_menu": [
             {
@@ -440,6 +382,8 @@ my-plugin/
 | `provides.migrations` | Migration folder (default `database/migrations`) |
 | `provides.assets` | Public assets folder (default `assets`) |
 
+Plugins and themes are fully isolated, each with its own routes, views, and migrations.
+
 ### Activation lifecycle
 
 - **Activate:** the main file must exist and the `requires` conditions must be met. Plugin migrations run automatically, and the widget registry and caches are refreshed. A plugin that throws an error is marked with an error status.
@@ -448,7 +392,7 @@ my-plugin/
 
 ### Adding widgets to RJBuilder
 
-RJBuilder itself is maintained by the RJ Nexus team. Additional widgets are delivered as plugins: list your widget classes under `provides.widgets` in `plugin.json`. Form Builder is the reference example.
+RJBuilder (80+ ready-made widgets, drag-and-drop, responsive controls, dynamic tags) is maintained by the RJ Nexus team. Additional widgets are delivered as plugins: list your widget classes under `provides.widgets` in `plugin.json`. Form Builder is the reference example.
 
 ### Plugin updates
 
@@ -458,11 +402,11 @@ Plugins are checked through the GitHub repository in `plugin_url`. The release's
 
 ## Publishing to the Registry
 
-The registry is the list behind **Appearance, Themes, Browse** and **Plugins, Browse**. Anything merged into [[rj-registration](https://github.com/rj-nexus/rj-registration)](https://github.com/rj-nexus/rj-registration) becomes available to every RJ Nexus installation on its next registry refresh.
+The registry is the list behind **Appearance, Themes, Browse** and **Plugins, Browse**. Anything merged into [rj-registration](https://github.com/rj-nexus/rj-registration) becomes available to every RJ Nexus installation on its next registry refresh.
 
 ### Submit through the web form (recommended)
 
-1. Open the [[submission form](https://rj-nexus.github.io/rj-registration/)](https://rj-nexus.github.io/rj-registration/) and fill in the fields.
+1. Open the [submission form](https://rj-nexus.github.io/rj-registration/) and fill in the fields.
 2. Click **Continue on GitHub**. A prefilled issue opens.
 3. Click **Submit new issue**.
 4. A bot validates the submission and opens a Pull Request for you. No fork and no JSON editing is needed.
@@ -492,7 +436,25 @@ Free image hosts that work without an account: freeimage.host, imgbb.com, postim
 
 The bot creates the Pull Request with `verified: false` and `featured: false`. CI checks it again, and maintainers review and merge it. The `verified` and `featured` flags are set by maintainers after review.
 
-Full rules and examples are in the registry's [[CONTRIBUTING.md](https://github.com/rj-nexus/rj-registration/blob/main/CONTRIBUTING.md)](https://github.com/rj-nexus/rj-registration/blob/main/CONTRIBUTING.md).
+Full rules and examples are in the registry's [CONTRIBUTING.md](https://github.com/rj-nexus/rj-registration/blob/main/CONTRIBUTING.md).
+
+---
+
+## Caching
+
+RJ Nexus ships with a built-in, two-layer page caching system, so the site stays fast under real traffic, even on modest shared hosting.
+
+| | Response Cache | LiteSpeed LSCache |
+|---|---|---|
+| Package | `laravel-responsecache` | `litespeed/lscache-laravel` |
+| Cache level | Application (Laravel) | Web server (LiteSpeed) |
+| Hosting requirement | Any PHP hosting | LiteSpeed or OpenLiteSpeed |
+| How it works | Complete application responses are stored and served directly on repeat requests, skipping most of the framework work | Pages are cached at the web server level and delivered before PHP is even started |
+| Best for | Universal baseline speed-up | Maximum speed on LiteSpeed hosts |
+
+Cache behavior is managed from **Admin, Settings, Cache**.
+
+Other performance features: WebP image optimization, lazy loading, and fast asset compilation with Vite.
 
 ---
 
@@ -501,7 +463,9 @@ Full rules and examples are in the registry's [[CONTRIBUTING.md](https://github.
 ### Account and access
 
 - Two-factor authentication and email verification
-- Activity log for post, media, user, template, category, tag, menu, and role changes, plus login and logout events
+- Rate limiting on sensitive routes
+- Role-based access control with fine-grained permissions for every admin section
+- Activity log for post, media, user, template, category, tag, menu, and role changes, plus login and logout events. Entries can be deleted from the log. Posts and pages also keep revisions
 - Security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) and optional forced HTTPS through middleware
 
 ### Files and media
@@ -534,12 +498,38 @@ With `APP_DEBUG=true`, a 500 error shows a detailed debug page with the stack tr
 
 ## Multi-language
 
-- 38 language files are included in `lang/`. Choose the active frontend languages in **Settings, Language**.
+- 55 languages are supported, and language files are included in `lang/`. Choose the active frontend languages in **Settings, Language**.
+- Every language has its own URL, for example `/en/about` and `/az/haqqimizda`.
 - Posts, pages, categories, and tags have translation tables, and each language has its own URL slug.
 - If a field is empty in a translation, it is filled automatically from the base language. If the base slug changes, a translation slug that was not edited manually follows it.
 - The frontend language switcher redirects to the translated slug of the current page.
-- Right-to-left languages such as Arabic automatically get `dir="rtl"`.
+- Right-to-left languages such as Arabic, Hebrew, Persian, Urdu, and Kurdish automatically get `dir="rtl"`.
 - All interface text is wrapped in `__()` so it can be translated.
+
+### Supported languages
+
+| Language | Code | Language | Code | Language | Code |
+|---|---|---|---|---|---|
+| Amharic | `am` | Hungarian | `hu` | Quechua | `qu` |
+| Arabic | `ar` | Indonesian | `id` | Romanian | `ro` |
+| Armenian | `hy` | Italian | `it` | Russian | `ru` |
+| Azerbaijani | `az` | Japanese | `ja` | Serbian | `sr` |
+| Bengali | `bn` | Kazakh | `kk` | Spanish | `es` |
+| Bulgarian | `bg` | Kinyarwanda | `rw` | Swahili | `sw` |
+| Chinese (Simplified) | `zh` | Korean | `ko` | Swedish | `sv` |
+| Chinese (Traditional) | `zh_TW` | Kurdish | `ku` | Tagalog | `tl` |
+| Czech | `cs` | Kyrgyz | `ky` | Tamil | `ta` |
+| Danish | `da` | Malay | `ms` | Telugu | `te` |
+| Dutch | `nl` | Maori | `mi` | Thai | `th` |
+| English | `en` | Marathi | `mr` | Turkish | `tr` |
+| Estonian | `et` | Norwegian | `no` | Ukrainian | `uk` |
+| Finnish | `fi` | Persian | `fa` | Urdu | `ur` |
+| French | `fr` | Polish | `pl` | Uzbek | `uz` |
+| Georgian | `ka` | Portuguese | `pt` | Vietnamese | `vi` |
+| German | `de` | Portuguese (Brazil) | `pt_BR` | | |
+| Greek | `el` | Haitian Creole | `ht` | | |
+| Hausa | `ha` | Hebrew | `he` | | |
+| Hindi | `hi` | | | | |
 
 ---
 
@@ -548,9 +538,54 @@ With `APP_DEBUG=true`, a 500 error shows a detailed debug page with the stack tr
 | Feature | Provider | Key needed |
 |---|---|---|
 | Dashboard assistant, Ctrl+K search, support | Free AI bridge (Groq, Mistral, Pollinations, LLM7 through a proxy) | No |
-| SEO generation, code assistance, translation | OpenRouter | Yes, your own key in **Settings, AI** |
+| Content generation, SEO generation and audits, code assistance, translation | OpenRouter | Yes, your own key in **Settings, AI** |
 
-The dashboard assistant searches the Markdown files in `resources/docs/` to answer questions, can read live statistics such as post counts, and switches to another provider automatically if one fails. If none respond, Ctrl+K falls back to a local menu search.
+Bulk translation preserves HTML. The dashboard assistant searches the Markdown files in `resources/docs/` to answer questions, can read live statistics such as post counts, and switches to another provider automatically if one fails. If none respond, Ctrl+K falls back to a local menu search.
+
+---
+
+## Admin tools
+
+### Marketing Post Generator
+
+A built-in design studio that turns your posts into ready-to-share graphics. Open it with the **Create Marketing Post** button on the Posts page.
+
+- Pick one of your posts and design a social media graphic without leaving the admin panel
+- Choose from 8 layouts and 8 quick styles
+- Set your own gradients or image, and add your logo and brand
+- Export as PNG, JPG, or WebP
+- Download every social format (1:1, 4:5, 9:16, 16:9, 4:3) in one ZIP
+- Copy the image to the clipboard, or save the design as a reusable template
+
+### Quick Edit
+
+Change the title, the slug, and the status of a post or page straight from the list, without opening the full editor. For example, move a published post back to draft in one step.
+
+### Notifications
+
+Browser notifications alert admins the moment a new notification arrives, even when the admin tab is in the background. More than 20 notification sounds are available, and site cards show an indicator when new notifications come in.
+
+### Other tools
+
+- **AI Global Search** (Ctrl+K) across the admin panel
+- **RJ Apps** section in the sidebar
+- **Media Library** with automatic WebP conversion
+- **KYC Management**
+- **Tools, Backup** for database and file backups
+- **Settings**: AI, Colors, Cache, Language, Notifications, Updates
+
+---
+
+## Live demo
+
+You can try RJ Nexus on the demo site. It may not run the latest release; it only shows how RJ Nexus looks and works.
+
+| | |
+|---|---|
+| Demo site | [rj-nexus.onrender.com](https://rj-nexus.onrender.com) |
+| Admin panel | [rj-nexus.onrender.com/admin](https://rj-nexus.onrender.com/admin) |
+| Email | `admin@admin.com` |
+| Password | `admin123` |
 
 ---
 
@@ -558,7 +593,7 @@ The dashboard assistant searches the Markdown files in `resources/docs/` to answ
 
 | Problem | Solution |
 |---|---|
-| "Manual installation required" on the Updates page | You are on v1.9.5 or earlier. Upgrade once manually, see [[Updating](https://claude.ai/chat/e217b735-2f89-4dc8-a798-1ede26cdb1ef#updating-from-v195-or-earlier)](#updating-from-v195-or-earlier) |
+| "Manual installation required" on the Updates page | You are on an older release without the automatic updater. Upgrade once manually, see [Updating from an older release](#updating-from-an-older-release) |
 | Update fails and the site rolls back | Read the error in the progress window and check `storage/logs/laravel.log`. The database and files are already restored |
 | "manifest.json" error during update | The release ZIP must contain `public/build/manifest.json` and its files must be at the ZIP root |
 | Update says another update is running | An update lock lasts up to 15 minutes. Wait and try again |
@@ -567,8 +602,9 @@ The dashboard assistant searches the Markdown files in `resources/docs/` to answ
 | Update blocked: domain mismatch | The download URL is on a different domain than the original install. This is intentional protection |
 | Installer shows a failed requirement | Fix the PHP version, extension, or folder permission, then press **Check** |
 | Installer opens again after install | Make sure `storage/installed.lock` exists and delete the `installer/` folder |
+| Pages do not reflect changes | Clear the cache in **Settings, Cache**, or run `php artisan optimize:clear` |
 
-Report bugs on [[GitHub Issues](https://github.com/rj-nexus/rj-nexus/issues)](https://github.com/rj-nexus/rj-nexus/issues).
+Report bugs on [GitHub Issues](https://github.com/rj-nexus/rj-nexus/issues). For questions, suggestions, and complaints, use [GitHub Discussions](https://github.com/orgs/rj-nexus/discussions).
 
 ---
 
@@ -576,7 +612,11 @@ Report bugs on [[GitHub Issues](https://github.com/rj-nexus/rj-nexus/issues)](ht
 
 ### Reporting issues
 
-Use [[GitHub Issues](https://github.com/rj-nexus/rj-nexus/issues)](https://github.com/rj-nexus/rj-nexus/issues). Include your RJ Nexus version, PHP version, hosting type, and the relevant part of `storage/logs/laravel.log`.
+Use [GitHub Issues](https://github.com/rj-nexus/rj-nexus/issues). Include your RJ Nexus version, PHP version, hosting type, and the relevant part of `storage/logs/laravel.log`.
+
+### Contributing code
+
+Bug reports, feature ideas, and pull requests are welcome. Open an issue before starting work on a large change, fork the repository, create a feature branch, follow PSR-12, and open a pull request with a clear description.
 
 ### Preparing a release ZIP
 
@@ -597,3 +637,7 @@ Before publishing a release:
 - All UI text uses `__()`
 - No emoji in the interface; icons are SVG
 - Commit messages follow `feat(...)`, `fix(...)`, `perf(...)`, `docs(...)`, `chore(...)`, `refactor(...)`
+
+---
+
+Created by Ruhid Javadov. Released under the MIT License.
